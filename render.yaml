@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: evolution-api
+    env: docker
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    plan: starter
+    healthCheckPath: /api/v1/status
+    envVars:
+      - key: SERVER_URL
+        value: https://placeholder.onrender.com
+      - key: AUTHENTICATION_API_KEY
+        generateValue: true
+      - key: DATABASE_PROVIDER
+        value: postgresql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: evo-db
+          property: connectionString
+      - key: WEBSOCKET_ENABLED
+        value: "true"
+    disk:
+      name: evo-data
+      mountPath: /evolution/storage
+      sizeGB: 2
+
+databases:
+  - name: evo-db
+    plan: starter
